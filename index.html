@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Compra</title>
+    <style>
+        /* CSS para replicar el diseño de la imagen */
+        body { font-family: sans-serif; max-width: 500px; margin: 20px auto; padding: 10px; border: 1px solid #ccc; }
+        fieldset { border: 1px solid black; margin-bottom: 20px; padding: 10px; }
+        legend { font-size: 1.1em; font-weight: bold; padding: 0 10px; }
+        ol { list-style-type: decimal; padding-left: 20px; }
+        li { margin-bottom: 10px; }
+        input[type="text"], input[type="email"], input[type="tel"], textarea { width: 90%; padding: 5px; box-sizing: border-box; border: 1px solid #999; }
+        .card-details-group input[type="text"] { width: 150px; }
+        .card-type-group { border: 1px solid #999; padding: 10px; margin-top: 5px; }
+        .buy-button { padding: 10px 20px; font-size: 1.2em; display: block; margin-top: 20px; }
+        /* Ajuste específico para el campo de dirección */
+        textarea { height: 70px; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <form action="#" method="post">
+        
+        <fieldset>
+            <legend>Your details</legend>
+            <ol>
+                <li>
+                    <label for="name">Name</label><br>
+                    <input type="text" id="name" name="full_name" placeholder="First and last name" required>
+                </li>
+                <li>
+                    <label for="email">Email</label><br>
+                    <input type="email" id="email" name="email_address" placeholder="example@domain.com" required>
+                </li>
+                <li>
+                    <label for="phone">Phone</label><br>
+                    <input type="tel" id="phone" name="phone_number" placeholder="Eg. +447500000000">
+                </li>
+            </ol>
+        </fieldset>
+
+        <fieldset>
+            <legend>Delivery address</legend>
+            <ol>
+                <li>
+                    <label for="address">Address</label><br>
+                    <textarea id="address" name="delivery_address" rows="3" required></textarea>
+                </li>
+                <li>
+                    <label for="postcode">Post code</label><br>
+                    <input type="text" id="postcode" name="post_code" required>
+                </li>
+                <li>
+                    <label for="country">Country</label><br>
+                    <input type="text" id="country" name="country" required>
+                </li>
+            </ol>
+        </fieldset>
+
+        <fieldset>
+            <legend>Card details</legend>
+            <ol class="card-details-group">
+                <li>
+                    <label>Card type</label>
+                    <div class="card-type-group">
+                        <input type="radio" id="visa" name="card_type" value="VISA" required>
+                        <label for="visa">VISA</label><br>
+                        
+                        <input type="radio" id="amex" name="card_type" value="AmEx">
+                        <label for="amex">AmEx</label><br>
+                        
+                        <input type="radio" id="mastercard" name="card_type" value="Mastercard">
+                        <label for="mastercard">Mastercard</label>
+                    </div>
+                </li>
+                <li>
+                    <label for="card_number">Card number</label><br>
+                    <input type="text" id="card_number" name="card_number" maxlength="16" required>
+                </li>
+                <li>
+                    <label for="security_code">Security code</label><br>
+                    <input type="text" id="security_code" name="security_code" maxlength="4" pattern="\d{3,4}" required>
+                </li>
+                <li>
+                    <label for="name_on_card">Name on card</label><br>
+                    <input type="text" id="name_on_card" name="name_on_card" placeholder="Exact name as on the card" required>
+                </li>
+            </ol>
+        </fieldset>
+
+        <button type="submit" class="buy-button">Buy it!</button>
+
+    </form>
+
+</body>
+</html>
